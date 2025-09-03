@@ -1,0 +1,25 @@
+<!doctype html>
+<html>
+  <body>
+    <input id="msg" placeholder="xabar..." />
+    <button id="send">Yuborish</button>
+    <ul id="log"></ul>
+    <script>
+      const roomName = "general";
+      const ws = new WebSocket(
+        `ws://${location.host}/ws/chat/${roomName}/`
+      );
+
+      ws.onmessage = (e) => {
+        const data = JSON.parse(e.data);
+        const li = document.createElement("li");
+        li.textContent = data.message;
+        document.getElementById("log").appendChild(li);
+      };
+      document.getElementById("send").onclick = () => {
+        const msg = document.getElementById("msg").value;
+        ws.send(JSON.stringify({ message: msg }));
+      };
+    </script>
+  </body>
+</html>
